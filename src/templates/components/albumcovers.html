@@ -1,70 +1,98 @@
 {% macro render() %}
 <template id="albumcovers">
-    <section
-        class="z-50 fixed overscroll-contain inset-0 bg-black text-white flex flex-col md:flex-row overflow-y-auto md:overflow-y-hidden md:overflow-x-auto items-center p-8 gap-10 scroll-smooth scrollbar-none md:touch-pan-x"
-    >
-        <!-- Close Button -->
-        <button
-            @click="$emit('close')"
-            class="fixed top-8 right-8 z-[60] text-white hover:text-neutral-400 transition-colors text-2xl font-mono cursor-pointer"
-        >
-            [X]
-        </button>
+    <section class="cs" role="dialog" aria-modal="true" aria-labelledby="id-title">
+        <div class="cs-in">
+            <header class="cs-bar">
+                <span class="cs-logo">Emily Yobal</span>
+                <button type="button" class="cs-back" ref="close" @click="$emit('close')">← All work</button>
+            </header>
 
-        <!-- PANEL -->
-        <article
-            class="shrink-0 max-w-lg flex flex-col gap-10 justify-center py-10 sm:px-10 md:py-0"
-        >
-            <h1 class="font-mono text-3xl">IMMORTAL DRAGONS - ALBUM COVERS</h1>
-            <p>
-                A series of album covers designed for Immortal Dragons' podcast
-                and music tracks, inspired by the idea of making “death
-                optional” and the company's focus on longevity. The visuals
-                blend abstract art, anatomy, and symbolism, using the brand's
-                red and black palette to express vitality and transformation.
-                Each piece reflects the tension between life and decay while
-                staying true to Immortal Dragons' bold, emotional identity.
-            </p>
-            <p>
-                <b class="font-medium">TYPE:</b> COMMERCIAL WORK<br />
-                <b class="font-medium">JOB:</b> ILLUSTRATION<br />
-                <b class="font-medium">TOOLS:</b> PHOTOSHOP, ILLUSTRATOR<br />
-                <b class="font-medium">YEAR:</b> 2025
-            </p>
-        </article>
+            <div class="cs-head">
+                <div class="cs-title">
+                    <p class="cs-label">Case study · Immortal Dragons · 2025</p>
+                    <h1 id="id-title">ALBUM<br />COVERS</h1>
+                    <p class="cs-sub">Covers for Immortal Dragons’ podcast and music tracks, built around one big idea: making death optional.</p>
+                </div>
+                <dl class="cs-facts">
+                    <div><dt>Type</dt><dd>Commercial work</dd></div>
+                    <div><dt>Client</dt><dd>Immortal Dragons</dd></div>
+                    <div><dt>Role</dt><dd>Illustration</dd></div>
+                    <div><dt>Tools</dt><dd>Photoshop, Illustrator</dd></div>
+                    <div><dt>Year</dt><dd>2025</dd></div>
+                </dl>
+            </div>
 
-        <!-- IMAGES -->
-        <img
-            src="https://assets.emilyyobal.com/albumcovers/1.png"
-            alt=""
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5"
-        />
-        <img
-            src="https://assets.emilyyobal.com/albumcovers/2.png"
-            alt=""
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5"
-        />
-        <img
-            src="https://assets.emilyyobal.com/albumcovers/3.png"
-            alt=""
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5"
-        />
-        <img
-            src="https://assets.emilyyobal.com/albumcovers/4.png"
-            alt=""
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5"
-        />
-        <img
-            src="https://assets.emilyyobal.com/albumcovers/5.png"
-            alt=""
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5"
-        />
-        <button
-            @click="$emit('close')"
-            class="font-mono md:-rotate-90 text-4xl cursor-pointer hover:tracking-widest tracking-normal transition-all ease-in-out"
-        >
-            CLOSE
-        </button>
+            <div class="cs-hero" style="background: #f30805">
+                <img class="cs-hero-cover" src="/static/img/albumcovers/cover-2.jpg" alt="An Immortal Dragons cover" />
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">01 · The brief</p>
+                <div class="cs-text">
+                    <p class="lead">Immortal Dragons works on longevity, and they wanted covers that feel as bold as that mission.</p>
+                    <p>Each one had to read at a tiny size, stay in the brand’s red and black, and still feel like part of one series.</p>
+                </div>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">02 · The approach</p>
+                <div class="cs-text">
+                    <p class="lead">Life and decay, in the same picture.</p>
+                    <p>I mixed abstract art, anatomy and symbols: a heart that turns into a dragon, ink that looks like it’s still moving, and the brand’s Chinese name set big and graphic.</p>
+                </div>
+            </div>
+            <div class="cs-row three">
+                <figure class="cs-fig flat">
+                    <img src="/static/img/albumcovers/cover-1.jpg" alt="Cover 1" loading="lazy" />
+                    <figcaption>Fig. 01 · Cover 1</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/albumcovers/cover-2.jpg" alt="Cover 2" loading="lazy" />
+                    <figcaption>Fig. 02 · Cover 2</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/albumcovers/cover-3.jpg" alt="Cover 3" loading="lazy" />
+                    <figcaption>Fig. 03 · Cover 3</figcaption>
+                </figure>
+            </div>
+            <div class="cs-row two cs-more">
+                <figure class="cs-fig flat">
+                    <img src="/static/img/albumcovers/cover-4.jpg" alt="Cover 4" loading="lazy" />
+                    <figcaption>Fig. 04 · Cover 4</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/albumcovers/cover-5.jpg" alt="Heart Beat cover" loading="lazy" />
+                    <figcaption>Fig. 05 · Heart Beat</figcaption>
+                </figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">03 · Details</p>
+                <div class="cs-text">
+                    <p class="lead">One palette, one heart, lots of moods.</p>
+                    <p>Red on near black keeps them easy to spot in a feed. The heart comes back again and again, as a mark, a dragon or a pulse, so the covers read as one family.</p>
+                </div>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">04 · What I did</p>
+                <div class="cs-text"><p class="lead">The concept and every cover, start to finish.</p></div>
+            </div>
+            <ol class="cs-row three cs-rules">
+                <li><span class="cs-label">01</span><h3>Concept</h3><p>The idea behind the series and how it links to the brand.</p></li>
+                <li><span class="cs-label">02</span><h3>Illustration</h3><p>Hearts, dragons and ink textures, made in Photoshop.</p></li>
+                <li><span class="cs-label">03</span><h3>Type and layout</h3><p>Titles in English and Chinese, set to fit each cover.</p></li>
+            </ol>
+
+            <button type="button" class="cs-next" @click="$emit('next')">
+                <span><span class="cs-label">Next project</span><b>Bob the Blob →</b></span>
+                <img src="/static/img/work/bob.jpg" alt="" loading="lazy" />
+            </button>
+            <footer class="cs-foot">
+                <span>© 2026 Emily Yobal</span>
+                <button type="button" @click="toTop">Back to top ↑</button>
+            </footer>
+        </div>
     </section>
 </template>
 {% endmacro %}

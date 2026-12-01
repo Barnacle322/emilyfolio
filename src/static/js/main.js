@@ -2,27 +2,11 @@ const { createApp } = Vue;
 import { initDither } from "./dither.js";
 import { initCardDither } from "./cards.js";
 
-const AlbumCovers = {
-    template: "#albumcovers",
-};
-
-const Namaste = {
-    template: "#namaste",
-};
-
-const Bob = {
-    template: "#bob",
-};
-
-const Clickbuddy = {
-    template: "#clickbuddy",
-};
-
-const Necoloco = {
-    template: "#necoloco",
+// shared behaviour for the case study popups: Esc closes, focus starts on "All work",
+// "Next project" emits next, "Back to top" scrolls the popup
+const caseStudy = {
     emits: ["close", "next"],
     mounted() {
-        // Esc closes, and focus starts on the back button
         this.onKey = (e) => e.key === "Escape" && this.$emit("close");
         addEventListener("keydown", this.onKey);
         this.$refs.close?.focus({ preventScroll: true });
@@ -36,6 +20,12 @@ const Necoloco = {
         },
     },
 };
+
+const AlbumCovers = { template: "#albumcovers", mixins: [caseStudy] };
+const Namaste = { template: "#namaste", mixins: [caseStudy] };
+const Bob = { template: "#bob", mixins: [caseStudy] };
+const Clickbuddy = { template: "#clickbuddy", mixins: [caseStudy] };
+const Necoloco = { template: "#necoloco", mixins: [caseStudy] };
 
 const Twin = {
     template: "#twin",

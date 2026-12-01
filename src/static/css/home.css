@@ -153,7 +153,7 @@ body.home { margin: 0; background: var(--ink); color: var(--cream); font-family:
 .cs-fig.grey .panel { background: #444; aspect-ratio: 339/680; }
 .cs-fig.grey .panel .phone { width: 77.6%; }
 .cs-fig.flat img { border-radius: 4px; }
-.cs-row.two .cs-fig.flat img { aspect-ratio: 697/414; object-fit: cover; }
+.cs-web .cs-fig.flat img { aspect-ratio: 697/414; object-fit: cover; }
 .cs-ig img { aspect-ratio: 4/5; object-fit: cover; }
 
 .cs-rules li { border-top: 1px solid var(--ink-soft); padding: 28px 0 40px; display: flex; flex-direction: column; gap: 10px; }
@@ -174,12 +174,37 @@ body.home { margin: 0; background: var(--ink); color: var(--cream); font-family:
 .cs-foot button { text-transform: uppercase; letter-spacing: 0.06em; }
 .cs-foot button:hover { color: var(--cream); }
 
+
+/* pieces used by the other case studies */
+.cs .cs-more { margin-top: 12px; }
+.cs-hero.photo { display: block; background: #1a1a19; }
+.cs-hero.photo img { height: 100%; object-fit: cover; }
+.cs-hero-cover { width: 48.9% !important; aspect-ratio: 1; object-fit: cover; }
+.cs-hero-video { width: 54.6%; aspect-ratio: 1; }
+.cs video { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: #1a1a19; }
+.cs-hero-video video { background: transparent; }
+.cs-row.cs-pair { grid-template-columns: 577fr 803fr; }
+.cs-pair img { aspect-ratio: auto; }
+.cs-pair .cs-fig:first-child img { aspect-ratio: 1; object-fit: cover; }
+.cs-pair .cs-fig:last-child img { aspect-ratio: 803/577; object-fit: cover; }
+.cs-tall img { aspect-ratio: 2/3; object-fit: cover; }
+.cs-square img { aspect-ratio: 1; object-fit: cover; }
+.cs-logo-panel { display: flex; align-items: center; justify-content: center; aspect-ratio: 690/460; border-radius: 4px; }
+.cs-logo-panel img { width: 43%; }
+.cs-swatches div { display: flex; align-items: flex-end; aspect-ratio: 456/200; padding: 20px; border-radius: 4px; color: var(--cream); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; }
+.cs-swatches div:first-child { box-shadow: inset 0 0 0 1px var(--ink-soft); }
+
 @media (max-width: 960px) {
     .cs-head { flex-direction: column; align-items: stretch; padding: 64px 0 48px; }
     .cs-facts { width: auto; }
     .cs-sec { grid-template-columns: 1fr; gap: 16px; padding: 96px 0 40px; }
     .cs-text { grid-column: auto; font-size: 19px; }
-    .cs-row.three, .cs-row.two { grid-template-columns: 1fr; }
+    .cs-row.three, .cs-row.two, .cs-row.cs-pair { grid-template-columns: 1fr; }
+    .cs-swatches.cs-row.three { grid-template-columns: repeat(3, 1fr); }
+    .cs-swatches div { aspect-ratio: 1; padding: 12px; font-size: 10px; }
+    .cs-hero.photo { aspect-ratio: 4/5; }
+    .cs-hero-cover { width: 70% !important; }
+    .cs-hero-video { width: 80%; }
     .cs-row.four { grid-template-columns: 1fr 1fr; }
     .cs-row.three .cs-fig .panel { aspect-ratio: 4/5; }
     .cs-row.three .cs-fig .panel .phone { width: 52%; }
@@ -191,6 +216,7 @@ body.home { margin: 0; background: var(--ink); color: var(--cream); font-family:
 }
 @media (max-width: 520px) {
     .cs-in { padding: 0 16px; }
+    .cs-title h1 { font-size: clamp(32px, 11.5vw, 48px); }
     .cs-bar { padding: 20px 0; }
     .cs-box { padding: 24px; }
     .cs-rules li { padding: 22px 0 28px; }

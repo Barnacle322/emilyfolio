@@ -1,148 +1,83 @@
 {% macro render() %}
 <template id="bob">
-    <section
-        class="z-50 fixed overscroll-contain inset-0 bg-black text-white flex flex-col md:flex-row overflow-y-auto md:overflow-y-hidden md:overflow-x-auto items-center p-8 gap-10 scroll-smooth scrollbar-none md:touch-pan-x"
-        data-modal="bob"
-    >
-        <!-- Close Button -->
-        <button
-            @click="$emit('close')"
-            class="fixed top-8 right-8 z-[60] text-white hover:text-neutral-400 transition-colors text-2xl font-mono cursor-pointer"
-        >
-            [X]
-        </button>
+    <section class="cs" data-modal="bob" role="dialog" aria-modal="true" aria-labelledby="bob-title">
+        <div class="cs-in">
+            <header class="cs-bar">
+                <span class="cs-logo">Emily Yobal</span>
+                <button type="button" class="cs-back" ref="close" @click="$emit('close')">← All work</button>
+            </header>
 
-        <!-- PANEL -->
-        <article
-            class="shrink-0 max-w-lg flex flex-col gap-10 justify-center py-10 sm:px-10 md:py-0"
-        >
-            <h1 class="font-mono text-3xl">BOB THE BLOB</h1>
-            <p>
-                I designed a logo and character system for an AI app that
-                records and translates in real time, acting as a personal
-                companion that helps users understand any content instantly.
-                <br />
-                The character was created to be cute, minimalistic, and
-                friendly, while subtly inspired by cells and organic forms to
-                align with the company's focus on health, and innovation.
-                <br />
-                The goal was to merge approachability with scientific purpose,
-                creating a design that feels both intelligent and human.
-                <br />
-                I developed a complete set of stickers and expressions, later
-                animated to bring the character to life through subtle movements
-                and emotional reactions that enhance the user experience.
-            </p>
-            <p>
-                <b class="font-medium">TYPE:</b> COMMERCIAL WORK<br />
-                <b class="font-medium">JOB:</b> ILLUSTRATION, CHARACTER
-                DESIGN<br />
-                <b class="font-medium">TOOLS:</b> ILLUSTRATOR, AFTER EFFECTS<br />
-                <b class="font-medium">YEAR:</b> 2025
-            </p>
-        </article>
+            <div class="cs-head">
+                <div class="cs-title">
+                    <p class="cs-label">Case study · 2025</p>
+                    <h1 id="bob-title">BOB THE BLOB</h1>
+                    <p class="cs-sub">A logo and a character for an AI app that records and translates in real time. Cute, simple, and a little bit like a cell.</p>
+                </div>
+                <dl class="cs-facts">
+                    <div><dt>Type</dt><dd>Commercial work</dd></div>
+                    <div><dt>Role</dt><dd>Illustration, character design</dd></div>
+                    <div><dt>Tools</dt><dd>Illustrator, After Effects</dd></div>
+                    <div><dt>Year</dt><dd>2025</dd></div>
+                </dl>
+            </div>
 
-        <!-- IMAGES -->
-        <img
-            src="https://assets.emilyyobal.com/bob/1.jpg"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5 rounded-2xl sm:rounded-[40px]"
-        />
+            <div class="cs-hero" style="background: #e4feff">
+                <span class="cs-hero-video"><video data-bob-video data-src="https://assets.emilyyobal.com/bob/6.mp4" data-autoplay="true" data-priority="true" preload="none" muted playsinline loop aria-label="Bob reading the news"><source data-src="https://assets.emilyyobal.com/bob/6.mp4" type="video/mp4" /></video></span>
+            </div>
 
-        <div
-            class="shrink-0 w-full aspect-square md:w-auto md:h-[32rem] lg:h-4/5 grid grid-cols-2 gap-4 grid-rows-2"
-        >
-            <video
-                data-bob-video
-                data-src="https://assets.emilyyobal.com/bob/2.mp4"
-                data-autoplay="true"
-                preload="none"
-                muted
-                playsinline
-                loop
-                aria-label="Bob sticker animation 1"
-                class="rounded-2xl sm:rounded-[40px] bg-neutral-900"
-            >
-                <source
-                    data-src="https://assets.emilyyobal.com/bob/2.mp4"
-                    type="video/mp4"
-                />
-            </video>
-            <video
-                data-bob-video
-                data-src="https://assets.emilyyobal.com/bob/3.mp4"
-                data-autoplay="true"
-                preload="none"
-                muted
-                playsinline
-                loop
-                aria-label="Bob sticker animation 2"
-                class="rounded-2xl sm:rounded-[40px] bg-neutral-900"
-            >
-                <source
-                    data-src="https://assets.emilyyobal.com/bob/3.mp4"
-                    type="video/mp4"
-                />
-            </video>
-            <video
-                data-bob-video
-                data-src="https://assets.emilyyobal.com/bob/4.mp4"
-                data-autoplay="true"
-                preload="none"
-                muted
-                playsinline
-                loop
-                aria-label="Bob sticker animation 3"
-                class="rounded-2xl sm:rounded-[40px] bg-neutral-900"
-            >
-                <source
-                    data-src="https://assets.emilyyobal.com/bob/4.mp4"
-                    type="video/mp4"
-                />
-            </video>
-            <video
-                data-bob-video
-                data-src="https://assets.emilyyobal.com/bob/5.mp4"
-                data-autoplay="true"
-                preload="none"
-                muted
-                playsinline
-                loop
-                aria-label="Bob sticker animation 4"
-                class="rounded-2xl sm:rounded-[40px] bg-neutral-900"
-            >
-                <source
-                    data-src="https://assets.emilyyobal.com/bob/5.mp4"
-                    type="video/mp4"
-                />
-            </video>
+            <div class="cs-sec">
+                <p class="cs-label">01 · The brief</p>
+                <div class="cs-text">
+                    <p class="lead">An AI companion that helps you understand anything, right away.</p>
+                    <p>The app listens, records and translates as things happen. It needed a face people would actually want to talk to, and a logo to match.</p>
+                </div>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">02 · The character</p>
+                <div class="cs-text">
+                    <p class="lead">Cute and friendly, with a bit of science underneath.</p>
+                    <p>Bob is round and soft like a cell, because the company works in health and innovation. I kept him minimal so he still reads as a tiny icon, with room to show how he feels.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/bob/stickers.jpg" alt="The full Bob sticker set" loading="lazy" />
+                <figcaption>Fig. 01 · The sticker set</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">03 · Stickers in motion</p>
+                <div class="cs-text">
+                    <p class="lead">A full set of expressions, then I brought them to life.</p>
+                    <p>Crying, sleepy, low on battery, on the case. Each sticker got a small loop in After Effects, so Bob reacts the way a friend would.</p>
+                </div>
+            </div>
+            <div class="cs-row four cs-videos">
+                <figure class="cs-fig"><video data-bob-video data-src="https://assets.emilyyobal.com/bob/2.mp4" data-autoplay="true" preload="none" muted playsinline loop aria-label="Bob crying big tears"><source data-src="https://assets.emilyyobal.com/bob/2.mp4" type="video/mp4" /></video><figcaption>Fig. 02 · Big feelings</figcaption></figure>
+                <figure class="cs-fig"><video data-bob-video data-src="https://assets.emilyyobal.com/bob/3.mp4" data-autoplay="true" preload="none" muted playsinline loop aria-label="Bob as a detective"><source data-src="https://assets.emilyyobal.com/bob/3.mp4" type="video/mp4" /></video><figcaption>Fig. 03 · On the case</figcaption></figure>
+                <figure class="cs-fig"><video data-bob-video data-src="https://assets.emilyyobal.com/bob/4.mp4" data-autoplay="true" preload="none" muted playsinline loop aria-label="Bob falling asleep"><source data-src="https://assets.emilyyobal.com/bob/4.mp4" type="video/mp4" /></video><figcaption>Fig. 04 · Sleepy</figcaption></figure>
+                <figure class="cs-fig"><video data-bob-video data-src="https://assets.emilyyobal.com/bob/5.mp4" data-autoplay="true" preload="none" muted playsinline loop aria-label="Bob low on battery"><source data-src="https://assets.emilyyobal.com/bob/5.mp4" type="video/mp4" /></video><figcaption>Fig. 05 · Low battery</figcaption></figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">04 · What I did</p>
+                <div class="cs-text"><p class="lead">Logo, character and every sticker.</p></div>
+            </div>
+            <ol class="cs-row three cs-rules">
+                <li><span class="cs-label">01</span><h3>Logo</h3><p>A simple mark built from Bob’s shape.</p></li>
+                <li><span class="cs-label">02</span><h3>Character design</h3><p>Bob’s look, proportions and personality.</p></li>
+                <li><span class="cs-label">03</span><h3>Stickers and animation</h3><p>A full set of expressions, animated in After Effects.</p></li>
+            </ol>
+
+            <button type="button" class="cs-next" @click="$emit('next')">
+                <span><span class="cs-label">Next project</span><b>Namaste Nonsense →</b></span>
+                <img src="/static/img/work/namaste.jpg" alt="" loading="lazy" />
+            </button>
+            <footer class="cs-foot">
+                <span>© 2026 Emily Yobal</span>
+                <button type="button" @click="toTop">Back to top ↑</button>
+            </footer>
         </div>
-        <video
-            data-bob-video
-            data-src="https://assets.emilyyobal.com/bob/6.mp4"
-            data-autoplay="true"
-            data-priority="true"
-            preload="none"
-            muted
-            playsinline
-            loop
-            aria-label="Bob character animation"
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5 rounded-2xl sm:rounded-[40px] bg-neutral-900"
-        >
-            <source
-                data-src="https://assets.emilyyobal.com/bob/6.mp4"
-                type="video/mp4"
-            />
-        </video>
-
-        <button
-            @click="$emit('close')"
-            class="font-mono md:-rotate-90 text-4xl cursor-pointer hover:tracking-widest tracking-normal transition-all ease-in-out"
-        >
-            CLOSE
-        </button>
     </section>
 </template>
 {% endmacro %}

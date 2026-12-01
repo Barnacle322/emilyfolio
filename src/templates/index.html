@@ -98,23 +98,17 @@
 
         <!-- Album covers with slide transition -->
         <transition name="slide">
-            <album-covers
-                @close="albumcovers = false"
-                v-if="albumcovers"
-            ></album-covers>
+            <album-covers @close="albumcovers = false" @next="albumcovers = false; bob = true" v-if="albumcovers"></album-covers>
         </transition>
         <!-- Album covers with slide transition -->
         <transition name="slide">
-            <namaste @close="namaste = false" v-if="namaste"></namaste>
+            <namaste @close="namaste = false" @next="namaste = false; necoloco = true" v-if="namaste"></namaste>
         </transition>
         <transition name="slide">
-            <clickbuddy
-                @close="clickbuddy = false"
-                v-if="clickbuddy"
-            ></clickbuddy>
+            <clickbuddy @close="clickbuddy = false" @next="clickbuddy = false; albumcovers = true" v-if="clickbuddy"></clickbuddy>
         </transition>
         <transition name="slide">
-            <bob @close="bob = false" v-if="bob"></bob>
+            <bob @close="bob = false" @next="bob = false; namaste = true" v-if="bob"></bob>
         </transition>
         <transition name="slide">
             <twin @close="twin = false" v-if="twin"></twin>
