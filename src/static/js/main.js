@@ -1,6 +1,6 @@
 const { createApp } = Vue;
-import { initDither } from "./dither.js";
-import { initCardDither } from "./cards.js";
+import { initDither } from "./dither.js?v=2";
+import { initCardDither } from "./cards.js?v=2";
 
 // shared behaviour for the case study popups: Esc closes, focus starts on "All work",
 // "Next project" emits next, "Back to top" scrolls the popup
@@ -17,6 +17,11 @@ const caseStudy = {
     methods: {
         toTop() {
             this.$el.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        // the name in the top bar closes the case study and goes back to the top of the home page
+        goHome() {
+            this.$emit("close");
+            setTimeout(() => scrollTo({ top: 0, behavior: "instant" }), 50);
         },
     },
 };

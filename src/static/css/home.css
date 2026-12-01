@@ -106,7 +106,8 @@ body.home { margin: 0; background: var(--ink); color: var(--cream); font-family:
 .cs button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 .cs-label, .cs figcaption, .cs dt, .cs-foot { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); line-height: 1.3; }
 .cs-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 28px 0; background: var(--ink); box-shadow: 0 1px 0 rgba(241,236,226,.08); }
-.cs-logo { font-family: var(--head); font-weight: 700; font-size: 16px; }
+.cs-logo { font-family: var(--head); font-weight: 700; font-size: 16px; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.cs-logo:hover { opacity: .7; }
 .cs .cs-back { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); transition: color 0.2s; }
 .cs .cs-back:hover { color: var(--cream); }
 

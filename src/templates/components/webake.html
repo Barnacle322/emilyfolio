@@ -3,7 +3,7 @@
     <section class="cs" role="dialog" aria-modal="true" aria-labelledby="wb-title">
         <div class="cs-in">
             <header class="cs-bar">
-                <span class="cs-logo">Emily Yobal</span>
+                <button type="button" class="cs-logo" @click="goHome">Emily Yobal</button>
                 <button type="button" class="cs-back" ref="close" @click="$emit('close')">← All work</button>
             </header>
 
