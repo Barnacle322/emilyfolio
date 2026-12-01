@@ -1,0 +1,113 @@
+{% macro render() %}
+<template id="nmlive">
+    <section class="cs" role="dialog" aria-modal="true" aria-labelledby="nml-title">
+        <div class="cs-in">
+            <header class="cs-bar">
+                <span class="cs-logo">Emily Yobal</span>
+                <button type="button" class="cs-back" ref="close" @click="$emit('close')">← All work</button>
+            </header>
+
+            <div class="cs-head">
+                <div class="cs-title">
+                    <p class="cs-label">Case study · 2026</p>
+                    <h1 id="nml-title">NM LIVE</h1>
+                    <p class="cs-sub">A social app that works a lot like X, but is built around news and the people who write it.</p>
+                </div>
+                <dl class="cs-facts">
+                    <div><dt>Type</dt><dd>Client work for AG Industries</dd></div>
+                    <div><dt>Role</dt><dd>Head of Engineering &amp; Development</dd></div>
+                    <div><dt>Tools</dt><dd>Figma, React</dd></div>
+                    <div><dt>Timeline</dt><dd>June to September 2026</dd></div>
+                    <div><dt>Live</dt><dd><a href="https://nmlive.app" target="_blank" rel="noopener">nmlive.app ↗</a></dd></div>
+                </dl>
+            </div>
+
+            <figure class="cs-fig flat">
+                <img src="/static/img/nmlive/hero.jpg?v=2" alt="The live NM Live app on three phones: the feed, an article and a profile" />
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">01 · The brief</p>
+                <div class="cs-text">
+                    <p class="lead">The client wanted their own version of X, made for news.</p>
+                    <p>NM Live is a Spanish and English app where people post short updates and reply to each other, just like on X. The big difference is that writers can also publish full articles, have them approved by the newsroom and get paid for what they write.</p>
+                </div>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">02 · Where I started</p>
+                <div class="cs-text">
+                    <p class="lead">I took over an app that worked, but felt unfinished.</p>
+                    <p>The first version had a basic feed and profile. All of the admin tools were squeezed into the edit profile screen, and some fields still showed placeholder text. I redesigned the screens in Figma and then built them in React.</p>
+                    <p>The client asked for new changes almost every week, so a lot of the final details were decided straight in the code. The screens further down come from my Figma files, so a few details look a little different in the live app today.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/nmlive/before-after.jpg?v=2" alt="The original NM Live feed and edit profile screen next to the live feed and profile today" loading="lazy" />
+                <figcaption>Fig. 01 · The original app on the left and the live app today on the right</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">03 · Built for articles</p>
+                <div class="cs-text">
+                    <p class="lead">Articles are what make NM Live different from X, so they got the most care.</p>
+                    <p>Writers fill in a title, a subtitle and a section, add a cover photo, and see a preview of the story before they publish it. Once it’s live, the article can be shared into the feed as a card, so it sits right next to regular posts.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/nmlive/writing.jpg" alt="The article editor on desktop and on a phone" loading="lazy" />
+                <figcaption>Fig. 02 · Writing an article on desktop and on mobile</figcaption>
+            </figure>
+            <ol class="cs-row two cs-rules">
+                <li><span class="cs-label">Reading</span><h3>A calm page for long stories</h3><p>Articles open in a serif reading view with the date, the section and the writer up top, so they feel like a newspaper and not a post.</p></li>
+                <li><span class="cs-label">Trust</span><h3>Verified by NM</h3><p>Every approved article carries a small “verified by NM” mark, so readers know the newsroom has checked it.</p></li>
+            </ol>
+            <figure class="cs-fig flat">
+                <img src="/static/img/nmlive/reading.jpg" alt="A full article page on desktop" loading="lazy" />
+                <figcaption>Fig. 03 · The article page</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">04 · The newsroom</p>
+                <div class="cs-text">
+                    <p class="lead">Behind the feed there is a newsroom, which X doesn’t have.</p>
+                    <p>Admins get their own menu where they approve or reject articles and boost posts so more people see them. It’s also where they verify accounts. I kept all of this in a side menu that only admins see, so it never gets in the way of people who just want to read.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/nmlive/newsroom.jpg" alt="The article archive and the Boost tool on two phones" loading="lazy" />
+                <figcaption>Fig. 04 · The article archive and the Boost tool</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">05 · Getting paid</p>
+                <div class="cs-text">
+                    <p class="lead">Writers can earn money, so the wallet had to feel safe and simple.</p>
+                    <p>Every account has a wallet with a card that flips over when you tap it. Before you can earn, the app shows how close you are with two small progress bars, one for followers and one for days on the account. Admins can see what has been paid out and who earned the most each month.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/nmlive/earnings.jpg" alt="The admin earnings page on desktop and the writer wallet on a phone" loading="lazy" />
+                <figcaption>Fig. 05 · Earnings for admins and the wallet for writers</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">06 · Two languages</p>
+                <div class="cs-text">
+                    <p class="lead">The whole app works in Spanish and English.</p>
+                    <p>Most readers are in Mexico, so Spanish comes first, and anyone can switch to English in the settings. I also went through every screen to fix the Spanish grammar and the translations, so neither version feels like an afterthought.</p>
+                </div>
+            </div>
+
+            <button type="button" class="cs-next" @click="$emit('next')">
+                <span><span class="cs-label">Next project</span><b>Bob the Blob →</b></span>
+                <img src="/static/img/work/bob.jpg?v=2" alt="" loading="lazy" />
+            </button>
+            <footer class="cs-foot">
+                <span>© 2026 Emily Yobal</span>
+                <button type="button" @click="toTop">Back to top ↑</button>
+            </footer>
+        </div>
+    </section>
+</template>
+{% endmacro %}

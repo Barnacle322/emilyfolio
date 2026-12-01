@@ -27,6 +27,7 @@ const Bob = { template: "#bob", mixins: [caseStudy] };
 const Clickbuddy = { template: "#clickbuddy", mixins: [caseStudy] };
 const Necoloco = { template: "#necoloco", mixins: [caseStudy] };
 const Advance = { template: "#advance", mixins: [caseStudy] };
+const NmLive = { template: "#nmlive", mixins: [caseStudy] };
 const Webake = { template: "#webake", mixins: [caseStudy] };
 
 const Twin = {
@@ -54,6 +55,7 @@ createApp({
             clickbuddy: false,
             necoloco: false,
             advance: false,
+            nmlive: false,
             webake: false,
             twin: false,
             threed: false,
@@ -70,6 +72,7 @@ createApp({
         Clickbuddy,
         Necoloco,
         Advance,
+        NmLive,
         Webake,
         Twin,
         Threed,
@@ -80,7 +83,7 @@ createApp({
 
     computed: {
         anyOpen() {
-            return this.albumcovers || this.namaste || this.bob || this.clickbuddy || this.necoloco || this.advance || this.webake || this.twin || this.threed || this.corners || this.story;
+            return this.albumcovers || this.namaste || this.bob || this.clickbuddy || this.necoloco || this.advance || this.nmlive || this.webake || this.twin || this.threed || this.corners || this.story;
         },
     },
 
@@ -115,6 +118,9 @@ createApp({
         },
         openAdvance() {
             this.advance = true;
+        },
+        openNmLive() {
+            this.nmlive = true;
         },
         openWebake() {
             this.webake = true;
