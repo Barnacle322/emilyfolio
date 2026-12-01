@@ -1,76 +1,212 @@
 {% macro render() %}
 <template id="necoloco">
-    <section
-        class="z-50 fixed overscroll-contain inset-0 bg-black text-white flex flex-col md:flex-row overflow-y-auto md:overflow-y-hidden md:overflow-x-auto items-center p-8 gap-10 scroll-smooth scrollbar-none md:touch-pan-x"
-    >
-        <!-- Close Button -->
-        <button
-            @click="$emit('close')"
-            class="fixed top-8 right-8 z-[60] text-white hover:text-neutral-400 transition-colors text-2xl font-mono cursor-pointer"
-        >
-            [X]
-        </button>
+    <section class="cs" role="dialog" aria-modal="true" aria-labelledby="neco-title">
+        <div class="cs-in">
+            <header class="cs-bar">
+                <span class="cs-logo">Emily Yobal</span>
+                <button type="button" class="cs-back" ref="close" @click="$emit('close')">← All work</button>
+            </header>
 
-        <!-- PANEL -->
-        <article
-            class="shrink-0 max-w-lg flex flex-col gap-10 justify-center py-10 sm:px-10 md:py-0"
-        >
-            <h1 class="font-mono text-3xl">NECOLOCO</h1>
-            <p>
-                I designed NECOLOCO, a social media app created to help small
-                businesses grow and connect with their local communities.
-                <br />
-                The platform allows users to discover nearby cafés, shops, and
-                services, fostering visibility and collaboration between locals
-                and entrepreneurs.
-                <br />
-                I handled the entire design process, from UX flow and UI layout
-                to color system and visual identity.
-                <br />
-                The goal is to empower small businesses while making local
-                discovery easy, modern, and community-driven. This project is
-                ongoing, continuously evolving with new features and design
-                improvements.
-            </p>
-            <p>
-                <b class="font-medium">TYPE:</b> PERSONAL WORK<br />
-                <b class="font-medium">JOB:</b>UI/UX<br />
-                <b class="font-medium">TOOLS:</b> FIGMA, ILLUSTRATOR<br />
-                <b class="font-medium">YEAR:</b> 2025
-            </p>
-        </article>
+            <div class="cs-head">
+                <div class="cs-title">
+                    <p class="cs-label">Case study · 2025 to now</p>
+                    <h1 id="neco-title">NECOLOCO</h1>
+                    <p class="cs-sub">A local discovery app for Vancouver. Find the small places near you, posted by the people who actually go there. Then go.</p>
+                </div>
+                <dl class="cs-facts">
+                    <div><dt>Type</dt><dd>Personal project, in testing</dd></div>
+                    <div><dt>Role</dt><dd>Founder, UI/UX, brand, website</dd></div>
+                    <div><dt>Tools</dt><dd>Figma, Illustrator, Wix</dd></div>
+                    <div><dt>Platform</dt><dd>iPhone (TestFlight)</dd></div>
+                    <div><dt>Year</dt><dd>2025 to now</dd></div>
+                </dl>
+            </div>
 
-        <!-- IMAGES -->
-        <img
-            src="https://assets.emilyyobal.com/necoloco/1.jpg"
-            alt=""
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5 rounded-2xl sm:rounded-[40px]"
-        />
-        <div
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5 grid grid-rows-2 gap-4"
-        >
-            <img
-                class="block w-full h-full object-cover object-center min-w-0 md:max-h-[24rem] min-h-0 rounded-2xl sm:rounded-[40px]"
-                src="https://assets.emilyyobal.com/necoloco/2.png"
-                alt=""
-            />
-            <img
-                class="block w-full h-full object-cover object-center min-w-0 md:max-h-[24rem] min-h-0 rounded-2xl sm:rounded-[40px]"
-                src="https://assets.emilyyobal.com/necoloco/3.png"
-                alt=""
-            />
+            <div class="cs-hero">
+                <span class="phone"><img src="/static/img/necoloco/app-place.jpg" alt="A place page in the app" /></span>
+                <span class="phone big"><img src="/static/img/necoloco/app-home.jpg" alt="The home map with nearby places" /></span>
+                <span class="phone"><img src="/static/img/necoloco/app-feed.jpg" alt="The local feed" /></span>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">01 · The problem</p>
+                <div class="cs-text">
+                    <p class="lead">People want to shop small, but they can’t find it.</p>
+                    <p>Feeds show what’s paid or viral, not what’s around the corner. Small shops pay to get noticed and can’t tell if it worked. If nothing changes, small places close and nobody notices until the sign comes down.</p>
+                </div>
+            </div>
+            <div class="cs-row three">
+                <div class="cs-box stat"><b>9 in 10</b><p>Canadians say they value local businesses (CFIB).</p></div>
+                <div class="cs-box stat"><b>20%</b><p>what one booking app takes from a shop’s new clients, just to be found.</p></div>
+                <div class="cs-box stat"><b>~1 year</b><p>how long Murmur on East Broadway lasted before it closed.</p></div>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">02 · Who it’s for</p>
+                <div class="cs-text"><p class="lead">Three people in one neighbourhood.</p></div>
+            </div>
+            <div class="cs-row three">
+                <div class="cs-box person">
+                    <p class="kind">Locals</p>
+                    <h3>Sofia, 26</h3>
+                    <p class="desc">Works downtown and finds spots on Instagram and TikTok. She wants to support local, but the algorithm keeps showing her chains.</p>
+                    <div class="needs"><p class="cs-label">Needs</p><p>Honest tips from real people nearby.</p></div>
+                </div>
+                <div class="cs-box person">
+                    <p class="kind">Small shops</p>
+                    <h3>The new café</h3>
+                    <p class="desc">Just opened, no regulars yet, and surrounded by chains. Pays to get noticed and can’t tell if it worked.</p>
+                    <div class="needs"><p class="cs-label">Needs</p><p>Customers they can count, without paying for them.</p></div>
+                </div>
+                <div class="cs-box person">
+                    <p class="kind">Home sellers</p>
+                    <h3>The home baker</h3>
+                    <p class="desc">Sells conchas at weekend markets and through Instagram DMs. Can’t get on Google Maps without showing her home address.</p>
+                    <div class="needs"><p class="cs-label">Needs</p><p>To be found nearby, with her address kept private.</p></div>
+                </div>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">03 · The idea</p>
+                <div class="cs-text">
+                    <p class="lead">Find. Go. Check in.</p>
+                    <p>A map and feed of small places near you, posted by locals who actually go. Hours, directions and what’s new today, then you put your phone away. At the counter you scan a code, your visit counts, the shop sees it, and you level up.</p>
+                </div>
+            </div>
+            <div class="cs-row three">
+                <figure class="cs-fig">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/app-home.jpg" alt="Map and nearby list" loading="lazy" /></span></span>
+                    <figcaption>Fig. 01 · Find: the map and nearby list</figcaption>
+                </figure>
+                <figure class="cs-fig">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/app-place.jpg" alt="A place page" loading="lazy" /></span></span>
+                    <figcaption>Fig. 02 · Go: a place page</figcaption>
+                </figure>
+                <figure class="cs-fig">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/checkin.jpg" alt="Check-in confirmation at a bakery" loading="lazy" /></span></span>
+                    <figcaption>Fig. 03 · Check in: the visit counts</figcaption>
+                </figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">04 · Rules it won’t break</p>
+                <div class="cs-text"><p class="lead">Built on a few promises, so it stays fair for the people it’s for.</p></div>
+            </div>
+            <ol class="cs-row three cs-rules">
+                <li><span class="cs-label">01</span><h3>Free for shops</h3><p>Pages and tools cost nothing, and it never takes a cut.</p></li>
+                <li><span class="cs-label">02</span><h3>Free for locals</h3><p>The whole app is free. Paid extras are just for fun.</p></li>
+                <li><span class="cs-label">03</span><h3>Money can’t buy a ranking</h3><p>Anything paid is labelled.</p></li>
+                <li><span class="cs-label">04</span><h3>Rewards for real visits</h3><p>Not likes, not followers. You have to actually go.</p></li>
+                <li><span class="cs-label">05</span><h3>Real visuals, made by people</h3><p>No AI images. Shops get help making their own instead.</p></li>
+                <li><span class="cs-label">06</span><h3>Home addresses stay private</h3><p>Home sellers show an area, never a door.</p></li>
+            </ol>
+
+            <div class="cs-sec">
+                <p class="cs-label">05 · Rewards</p>
+                <div class="cs-text">
+                    <p class="lead">Rewards for real visits, not likes.</p>
+                    <p>Every check-in moves your cat up a tier, from Sniffing Around to Runs the Block. Each tier gets its own colour and its own cat pose, and the line under it tells you how close the next one is. Your regular spots show how many visits until you’re a regular.</p>
+                </div>
+            </div>
+            <div class="cs-row four">
+                <figure class="cs-fig grey">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/tier1.jpg" alt="Rewards tier 1, Sniffing Around" loading="lazy" /></span></span>
+                    <figcaption>Fig. 04 · Tier 1: Sniffing around</figcaption>
+                </figure>
+                <figure class="cs-fig grey">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/tier2.jpg" alt="Rewards tier 2, Getting Comfy" loading="lazy" /></span></span>
+                    <figcaption>Fig. 05 · Tier 2: Getting comfy</figcaption>
+                </figure>
+                <figure class="cs-fig grey">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/tier3.jpg" alt="Rewards tier 3, Local Know-It-All" loading="lazy" /></span></span>
+                    <figcaption>Fig. 06 · Tier 3: Local know-it-all</figcaption>
+                </figure>
+                <figure class="cs-fig grey">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/tier4.jpg" alt="Rewards tier 4, Runs the Block" loading="lazy" /></span></span>
+                    <figcaption>Fig. 07 · Tier 4: Runs the block</figcaption>
+                </figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">06 · For businesses</p>
+                <div class="cs-text">
+                    <p class="lead">A free page for every small place, even the ones without a storefront.</p>
+                    <p>Owners claim their page like they would on Google, then post updates and see real weekly visits. Home sellers get their own page type, so the map shows an area around them and never their address.</p>
+                </div>
+            </div>
+            <div class="cs-row three">
+                <figure class="cs-fig">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/claim.jpg" alt="Claim your page, choose a proof" loading="lazy" /></span></span>
+                    <figcaption>Fig. 08 · Claim your page: choose a proof</figcaption>
+                </figure>
+                <figure class="cs-fig">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/dashboard.jpg" alt="Business dashboard with weekly visits" loading="lazy" /></span></span>
+                    <figcaption>Fig. 09 · Business dashboard: visits first</figcaption>
+                </figure>
+                <figure class="cs-fig">
+                    <span class="panel"><span class="phone"><img src="/static/img/necoloco/homestudio.jpg" alt="A home studio page that shows an area, not an address" loading="lazy" /></span></span>
+                    <figcaption>Fig. 10 · Home studio: area only, no address</figcaption>
+                </figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">07 · Brand and website</p>
+                <div class="cs-text">
+                    <p class="lead">Warm burgundy, a little black cat, and photos of real places.</p>
+                    <p>The website is the front door before the App Store: it explains the idea, collects the waitlist and gives shops a way in. I also run the Instagram, with posts for locals and for owners.</p>
+                </div>
+            </div>
+            <div class="cs-row two">
+                <figure class="cs-fig flat">
+                    <img src="/static/img/necoloco/web-home.jpg" alt="Necoloco website home page" loading="lazy" />
+                    <figcaption>Fig. 11 · Website: home</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/necoloco/web-how.jpg" alt="Necoloco website, how it works" loading="lazy" />
+                    <figcaption>Fig. 12 · Website: how it works</figcaption>
+                </figure>
+            </div>
+            <div class="cs-row four cs-ig">
+                <figure class="cs-fig flat">
+                    <img src="/static/img/necoloco/ig-intro.jpg" alt="Instagram post introducing Necoloco" loading="lazy" />
+                    <figcaption>Fig. 13 · Instagram: intro</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/necoloco/ig-mission.jpg" alt="Instagram post on why we're building it" loading="lazy" />
+                    <figcaption>Fig. 14 · Instagram: mission</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/necoloco/ig-updates.jpg" alt="Instagram post with this week's updates" loading="lazy" />
+                    <figcaption>Fig. 15 · Instagram: updates</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/necoloco/ig-discover.jpg" alt="Instagram post on what the app is" loading="lazy" />
+                    <figcaption>Fig. 16 · Instagram: discover</figcaption>
+                </figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">08 · Where it’s at</p>
+                <div class="cs-text">
+                    <p class="lead">Built, on TestFlight, and ready for a neighbourhood.</p>
+                    <p>The way I’ll know it works is real visits per week. Not downloads, not likes.</p>
+                </div>
+            </div>
+            <ol class="cs-row three cs-steps">
+                <li class="now"><span class="cs-label">Now</span><h3>Testing</h3><p>The app is built and on TestFlight. I’m walking downtown to add the first real places.</p></li>
+                <li><span class="cs-label">Jan to Mar 2027</span><h3>Closed beta</h3><p>Downtown Vancouver: 50 founding locals, 20 to 30 shops and the first home sellers.</p></li>
+                <li><span class="cs-label">Spring 2027</span><h3>Launch</h3><p>App Store launch downtown. Mount Pleasant is next.</p></li>
+            </ol>
+
+            <button type="button" class="cs-next" @click="$emit('next')">
+                <span><span class="cs-label">Next project</span><b>Clickbuddy →</b></span>
+                <img src="/static/img/work/clickbuddy.jpg" alt="" loading="lazy" />
+            </button>
+            <footer class="cs-foot">
+                <span>© 2026 Emily Yobal</span>
+                <button type="button" @click="toTop">Back to top ↑</button>
+            </footer>
         </div>
-        <img
-            src="https://assets.emilyyobal.com/necoloco/4.png"
-            alt=""
-            class="shrink-0 w-full md:w-auto md:h-[32rem] lg:h-4/5 rounded-2xl sm:rounded-[40px]"
-        />
-        <button
-            @click="$emit('close')"
-            class="font-mono md:-rotate-90 text-4xl cursor-pointer hover:tracking-widest tracking-normal transition-all ease-in-out"
-        >
-            CLOSE
-        </button>
     </section>
 </template>
 {% endmacro %}

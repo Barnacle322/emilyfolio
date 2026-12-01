@@ -7,35 +7,35 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&family=Unbounded:wght@200..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&family=Unbounded:wght@200..900&family=Google+Sans+Flex:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"
             rel="stylesheet"
         />
 
         <!-- Primary Meta Tags -->
-        <title>Emily Yobal | Designer</title>
-        <meta name="title" content="Emily Yobal | Designer" />
+        <title>Emily Yobal | Web designer + front-end developer</title>
+        <meta name="title" content="Emily Yobal | Web designer + front-end developer" />
         <meta
             name="description"
-            content="Multidisciplinary designer specialising in UI/UX, motion, and 2D/3D brand systems. I help small businesses grow with conversion-focused visuals, from first idea to launch-ready products."
+            content="Web designer and front-end developer in Burnaby, BC. I take ideas from the first sketch to a live website or app."
         />
 
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://emilyyobal.com/" />
-        <meta property="og:title" content="Emily Yobal | Designer" />
+        <meta property="og:title" content="Emily Yobal | Web designer + front-end developer" />
         <meta
             property="og:description"
-            content="Multidisciplinary designer specialising in UI/UX, motion, and 2D/3D brand systems. I help small businesses grow with conversion-focused visuals, from first idea to launch-ready products."
+            content="Web designer and front-end developer in Burnaby, BC. I take ideas from the first sketch to a live website or app."
         />
         <meta property="og:image" content="/static/favicon/meta.png" />
 
         <!-- X (Twitter) -->
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://emilyyobal.com/" />
-        <meta property="twitter:title" content="Emily Yobal | Designer" />
+        <meta property="twitter:title" content="Emily Yobal | Web designer + front-end developer" />
         <meta
             property="twitter:description"
-            content="Multidisciplinary designer specialising in UI/UX, motion, and 2D/3D brand systems. I help small businesses grow with conversion-focused visuals, from first idea to launch-ready products."
+            content="Web designer and front-end developer in Burnaby, BC. I take ideas from the first sketch to a live website or app."
         />
         <meta property="twitter:image" content="/static/favicon/meta.png" />
 
@@ -60,65 +60,14 @@
         />
         <link rel="manifest" href="/static/favicon/site.webmanifest" />
 
-        <!-- Preload project preview images -->
-        <link
-            rel="preload"
-            as="image"
-            href="https://assets.emilyyobal.com/albumcovers/2.png"
-        />
-        <link
-            rel="preload"
-            as="image"
-            href="https://assets.emilyyobal.com/namaste/1.jpg"
-        />
-        <link
-            rel="preload"
-            as="image"
-            href="https://assets.emilyyobal.com/clickbuddy/1.jpg"
-        />
-        <link
-            rel="preload"
-            as="video"
-            href="https://assets.emilyyobal.com/bob/6.mp4"
-        />
-        <link
-            rel="preload"
-            as="image"
-            href="https://assets.emilyyobal.com/twin/1.jpg"
-        />
-        <link
-            rel="preload"
-            as="image"
-            href="https://assets.emilyyobal.com/necoloco/1.jpg"
-        />
-        <link
-            rel="preload"
-            as="video"
-            href="https://assets.emilyyobal.com/threed/1.mp4"
-        />
-        <link
-            rel="preload"
-            as="image"
-            href="https://assets.emilyyobal.com/corners/1.png"
-        />
-        <link
-            rel="preload"
-            as="image"
-            href="https://assets.emilyyobal.com/story/1.jpg"
-        />
-
         <!-- VueJS -->
-        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-
-        <!-- GSAP -->
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/TextPlugin.min.js"></script>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 
         <script type="module" src="/static/js/main.js"></script>
 
         <!-- CSS -->
         <link rel="stylesheet" href="/static/css/output.css" />
-        <title>Emily Yobal | Designer</title>
+        <link rel="stylesheet" href="/static/css/home.css" />
     </head>
     <!-- prettier-ignore -->
     {% import "components/albumcovers.html" as albumcovers %}
@@ -139,21 +88,12 @@
     {{ corners.render() }}
     {% import "components/story.html" as story %}
     {{ story.render() }}
-    <body
-        class="bg-black scroll-smooth text-white font-display flex justify-center items-center min-h-screen relative overflow-x-hidden"
-        id="app"
-    >
-        <header
-            class="mx-auto w-full p-8 flex justify-center items-center fixed top-0 z-50"
-        >
-            <nav
-                style="animation-delay: 2000ms"
-                class="move-down flex justify-between items-center max-w-3xl gap-4 sm:gap-8 lg:gap-16 text-base sm:text-lg uppercase tracking-wide"
-            >
-                <a href="#projects">Projects</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
+    <body class="home" id="app">
+        <header class="site-nav">
+            <a class="logo" href="#top">EMILY YOBAL</a>
+            <nav class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+            <span class="open">Open to work</span>
+            <a class="talk" href="mailto:its.emilynxx@gmail.com">Let's talk →</a>
         </header>
 
         <!-- Album covers with slide transition -->
@@ -180,7 +120,7 @@
             <twin @close="twin = false" v-if="twin"></twin>
         </transition>
         <transition name="slide">
-            <necoloco @close="necoloco = false" v-if="necoloco"></necoloco>
+            <necoloco @close="necoloco = false" @next="necoloco = false; clickbuddy = true" v-if="necoloco"></necoloco>
         </transition>
         <transition name="slide">
             <threed @close="threed = false" v-if="threed"></threed>
@@ -192,568 +132,98 @@
             <story @close="story = false" v-if="story"></story>
         </transition>
 
-        <main class="relative z-10">
-            <section
-                class="h-[100dvh] flex justify-center items-center max-w-7xl flex-col gap-4"
-            >
-                <canvas
-                    id="bg-canvas"
-                    class="absolute transform-gpu -z-10"
-                ></canvas>
 
-                <h1
-                    class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-mono font-bold capitalize px-4"
-                    id="hero-title"
-                ></h1>
-                <h2
-                    class="text-center font-medium move-up text-sm sm:text-base px-4"
-                    style="animation-delay: 1500ms"
-                >
-                    MULTIDISCIPLINARY DESIGNER. INNOVATIVE. 3D MODELLER.
-                </h2>
+        <main id="top">
+            <section class="hero" aria-label="Intro">
+                <canvas class="dither" data-dither="hero" aria-hidden="true"></canvas>
+                <div class="shade"></div>
+                <div class="hero-copy">
+                    <h1>I design and build clean,<br />thoughtful websites.</h1>
+                    <p>Web designer and front-end developer in Burnaby, BC. I take ideas from the first sketch to a live website or app.</p>
+                    <div class="ctas"><a class="btn solid" href="#work">See selected work →</a><a class="btn line" href="#contact">Get in touch →</a></div>
+                </div>
             </section>
-            <section
-                class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto px-8 mt-12 sm:mt-56 sm:scroll-mt-56 scroll-mt-12 font-medium"
-                id="projects"
-            >
-                <ul class="flex flex-col gap-2 order-2 lg:order-1">
-                    <li
-                        @click="openAlbumCovers"
-                        @mouseenter="previewProject('albumcovers')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">ID ALBUM COVERS</span>
-                            <span class="text-sm">ILLUSTRATION</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openNamaste"
-                        @mouseenter="previewProject('namaste')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">NAMASTE NONSENSE</span>
-                            <span class="text-sm">ILLUSTRATION</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openBob"
-                        @mouseenter="previewProject('bob')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">BOB THE BLOB</span>
-                            <span class="text-sm">CHARACTER DESIGN</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openClickbuddy"
-                        @mouseenter="previewProject('clickbuddy')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">CLICKBUDDY</span>
-                            <span class="text-sm">PRODUCT & BRAND DESIGN</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openNecoloco"
-                        @mouseenter="previewProject('necoloco')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">NECOLOCO</span>
-                            <span class="text-sm">UI/UX</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openTwin"
-                        @mouseenter="previewProject('twin')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">DIGITAL TWIN</span>
-                            <span class="text-sm">3D MODELLING</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openThreed"
-                        @mouseenter="previewProject('threed')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">PERSONAL WORK</span>
-                            <span class="text-sm">3D MODELLING</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openCorners"
-                        @mouseenter="previewProject('corners')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">ID CORNER FRAMES</span>
-                            <span class="text-sm">ILLUSTRATION</span>
-                        </div>
-                    </li>
-                    <li
-                        @click="openStory"
-                        @mouseenter="previewProject('story')"
-                        @mouseleave="clearPreview"
-                        class="flex items-center gap-4 cursor-pointer group hover:scale-110 transition-transform duration-200 ease-in-out"
-                    >
-                        <img
-                            src="/static/elements/open-folder.svg"
-                            class="size-5 hidden group-hover:block"
-                            alt=""
-                        />
-                        <img
-                            src="/static/elements/closed-folder.svg"
-                            class="size-5 group-hover:hidden"
-                            alt=""
-                        />
-                        <div
-                            class="flex flex-col text-neutral-200 group-hover:text-white transition-colors ease-in-out"
-                        >
-                            <span class="text-lg">PERSONAL WORK</span>
-                            <span class="text-sm">STORYBOARD</span>
-                        </div>
-                    </li>
-                </ul>
 
-                <!-- 3D Flip Card Preview -->
-                <div
-                    class="order-1 lg:order-2 flex justify-center items-center lg:sticky lg:top-32 h-fit"
-                >
-                    <div class="flip-card-container float">
-                        <div
-                            class="flip-card"
-                            :class="{ 'is-flipped': isFlipped }"
-                        >
-                            <!-- Front Face (Default - Branding) -->
-                            <div class="flip-card-face flip-card-front">
-                                <div class="flip-card-content w-full h-full">
-                                    <img
-                                        src="/static/favicon/meta.png"
-                                        alt="Emily Yobal Branding"
-                                        class="w-full h-full object-cover rounded-2xl"
-                                    />
-                                </div>
-                            </div>
-
-                            <!-- Back Face (Project Preview) -->
-                            <div class="flip-card-face flip-card-back">
-                                <div
-                                    class="flip-card-content w-full h-full rounded-2xl flex flex-col overflow-hidden"
-                                >
-                                    <!-- Project Image Preview -->
-                                    <div
-                                        class="flex-1 relative overflow-hidden"
-                                    >
-                                        <div
-                                            v-if="currentPreview === 'albumcovers'"
-                                            class="w-full h-full bg-[#151515]"
-                                        >
-                                            <img
-                                                src="https://assets.emilyyobal.com/albumcovers/2.png"
-                                                alt="ID Album Covers Preview"
-                                                class="w-full h-full object-cover scale-80"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'namaste'"
-                                            class="w-full h-full"
-                                        >
-                                            <img
-                                                src="https://assets.emilyyobal.com/namaste/1.jpg"
-                                                alt="Namaste Nonsense Preview"
-                                                class="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'bob'"
-                                            class="w-full h-full"
-                                        >
-                                            <video
-                                                src="https://assets.emilyyobal.com/bob/6.mp4"
-                                                alt="Bob Preview"
-                                                class="w-full h-full object-cover"
-                                                autoplay
-                                                muted
-                                                playsinline
-                                                loop
-                                                preload="auto"
-                                            ></video>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'clickbuddy'"
-                                            class="w-full h-full"
-                                        >
-                                            <img
-                                                src="https://assets.emilyyobal.com/clickbuddy/11.jpg"
-                                                alt="Bob Preview"
-                                                class="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'necoloco'"
-                                            class="w-full h-full"
-                                        >
-                                            <img
-                                                src="https://assets.emilyyobal.com/necoloco/preview.png"
-                                                alt="Bob Preview"
-                                                class="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'twin'"
-                                            class="w-full h-full"
-                                        >
-                                            <img
-                                                src="https://assets.emilyyobal.com/twin/1.jpg"
-                                                alt="Bob Preview"
-                                                class="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'threed'"
-                                            class="w-full h-full bg-black"
-                                        >
-                                            <video
-                                                src="https://assets.emilyyobal.com/threed/1.mp4"
-                                                alt="3D Preview"
-                                                class="w-full h-full object-cover scale-80"
-                                                autoplay
-                                                muted
-                                                playsinline
-                                                loop
-                                                preload="auto"
-                                            ></video>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'corners'"
-                                            class="w-full h-full"
-                                        >
-                                            <img
-                                                src="https://assets.emilyyobal.com/corners/1.png"
-                                                alt="Bob Preview"
-                                                class="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'story'"
-                                            class="w-full h-full"
-                                        >
-                                            <img
-                                                src="https://assets.emilyyobal.com/story/1.jpg"
-                                                alt="Bob Preview"
-                                                class="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <!-- Project Info at Bottom -->
-                                    <div
-                                        class="bg-black/80 backdrop-blur-sm p-6"
-                                    >
-                                        <div
-                                            v-if="currentPreview === 'albumcovers'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                ID Album Covers
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                Illustration
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'namaste'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                Namaste Nonsense
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                Illustration
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'bob'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                BOB THE BLOB
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                Character Design
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'clickbuddy'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                Clickbuddy
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                Product & Brand Design
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'necoloco'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                Necoloco
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                UI/UX
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'twin'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                Digital Twin
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                3D Modelling
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'threed'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                Personal Work
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                3D Modelling
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'corners'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                ID Corner Frames
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                Illustration
-                                            </p>
-                                        </div>
-                                        <div
-                                            v-else-if="currentPreview === 'story'"
-                                        >
-                                            <h3 class="text-xl font-bold mb-1">
-                                                Personal Work
-                                            </h3>
-                                            <p
-                                                class="text-sm text-neutral-400 uppercase tracking-wide"
-                                            >
-                                                Storyboard
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <section class="work" id="work">
+                <div class="work-head">
+                    <span class="mono label">01 · Work</span>
+                    <h2>Things I've <em>designed</em>,<br />built and <em>played with</em>.</h2>
+                </div>
+                <div class="masonry">
+                    <button type="button" class="card" @click="openNecoloco">
+                        <span class="card-media"><img src="/static/img/work/necoloco.jpg" alt="Necoloco" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
+                        <span class="card-cap"><span class="card-title">Necoloco</span><span class="tag">UI/UX · App</span></span>
+                    </button>
+                    <button type="button" class="card" @click="openClickbuddy">
+                        <span class="card-media"><img src="/static/img/work/clickbuddy.jpg" alt="Clickbuddy" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
+                        <span class="card-cap"><span class="card-title">Clickbuddy</span><span class="tag">Product · Brand</span></span>
+                    </button>
+                    <button type="button" class="card" @click="openAlbumCovers">
+                        <span class="card-media"><img src="/static/img/work/albumcovers.jpg" alt="ID Album Covers" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
+                        <span class="card-cap"><span class="card-title">ID Album Covers</span><span class="tag">Illustration</span></span>
+                    </button>
+                    <button type="button" class="card" @click="openBob">
+                        <span class="card-media"><img src="/static/img/work/bob.jpg" alt="Bob the Blob" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
+                        <span class="card-cap"><span class="card-title">Bob the Blob</span><span class="tag">Motion</span></span>
+                    </button>
+                    <button type="button" class="card" @click="openNamaste">
+                        <span class="card-media"><img src="/static/img/work/namaste.jpg" alt="Namaste Nonsense" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
+                        <span class="card-cap"><span class="card-title">Namaste Nonsense</span><span class="tag">Illustration</span></span>
+                    </button>
+                    <div class="card soon">
+                        <span class="card-media"><span class="soon-name">Advance Corporation</span></span>
+                        <span class="card-cap"><span class="card-title">Advance Corporation</span><span class="tag">Coming soon</span></span>
+                    </div>
+                    <div class="card soon">
+                        <span class="card-media"><span class="soon-name">Webake</span></span>
+                        <span class="card-cap"><span class="card-title">Webake</span><span class="tag">Coming soon</span></span>
                     </div>
                 </div>
             </section>
-            <section
-                id="about"
-                class="font-mono p-4 sm:p-8 mt-32 sm:mt-64 text-justify sm:text-center flex justify-center items-center max-w-5xl text-2xl lg:text-4xl xl:text-5xl mx-auto h-[50vh]"
-            >
-                <p id="skills-text" class="cursor-default">
-                    UI/UX DESIGN, GRAPHIC DESIGN, ILLUSTRATION, CHARACTER
-                    DESIGN, PACKAGING DESIGN, BRANDING, CONCEPTUAL ART, 3D,
-                    MOTION DESIGN, STORYBOARDING.
-                </p>
-            </section>
-            <section
-                class="p-4 sm:p-8 text-center flex justify-center items-center max-w-4xl mx-auto text-sm sm:text-base"
-            >
-                <p>
-                    I'm a self-taught creative designer focused on crafting
-                    visuals that express emotion, story, and purpose from
-                    sketches and illustrations to 3D design, motion, and
-                    animation.
-                    <br />
-                    <br />
 
-                    I've collaborated with startups in the D2C and Kickstarter
-                    space, developing brand identities and visual storytelling
-                    that connect with people.
-                    <br />
-                    <br />
-                    I also worked with Immortal Dragons, a longevity-focused
-                    organization developing Digital Twins lifelike 3D models
-                    that mirror a person's physical self. As a 3D designer, I
-                    helped create and refine these models and supported side
-                    projects such as podcast visuals and brand design.
-                    <br />
-                    <br />
-                    If you'd like to connect or collaborate, feel free to reach
-                    out at
-                    <a
-                        href="mailto:its.emilynxx@gmail.com"
-                        class="underline break-all"
-                        >its.emilynxx@gmail.com</a
-                    >. I'm always open to new creative opportunities.
-                </p>
+            <section class="about" id="about">
+                <div class="about-row">
+                    <div class="about-copy">
+                        <span class="mono label">02 · About</span>
+                        <h2>Design<br />+ code.</h2>
+                        <p class="lead">Hi, I'm Emily! I'm a web designer and front-end developer studying New Media Design and Web Development at BCIT. I design websites and apps, and then I build them, so nothing gets lost between the idea and the final product.</p>
+                        <p>I use AI to work faster, and I always check and test what it makes. I deploy my own websites with Cloudflare and Dokploy, and I put my app on TestFlight myself. I work in English and Spanish.</p>
+                    </div>
+                    <ul class="services" id="services">
+                        <li><span class="num">01</span><div><h3>UI/UX &amp; product design</h3><p>Research, flows, wireframes and high-fidelity UI in Figma, for apps and websites.</p></div></li>
+                        <li><span class="num">02</span><div><h3>Web design &amp; front-end</h3><p>Responsive, accessible sites built in HTML, CSS and Vue, plus Tailwind and GSAP for motion.</p></div></li>
+                        <li><span class="num">03</span><div><h3>Brand &amp; graphics</h3><p>Logos, colour and type systems, posters, social media and illustration in Adobe CC.</p></div></li>
+                        <li><span class="num">04</span><div><h3>Launch &amp; deploy</h3><p>Cloudflare, Docker and Dokploy hosting, iOS TestFlight builds, and basic security.</p></div></li>
+                    </ul>
+                </div>
+                <ol class="process">
+                    <li><span class="step-top"><span class="spark">✦</span><span class="mono">Step_01</span></span><h3>Discover</h3><p>Brief, research, references</p></li>
+                    <li><span class="step-top"><span class="spark">✦</span><span class="mono">Step_02</span></span><h3>Design</h3><p>Wireframes → UI in Figma</p></li>
+                    <li><span class="step-top"><span class="spark">✦</span><span class="mono">Step_03</span></span><h3>Build</h3><p>Front-end, motion, content</p></li>
+                    <li><span class="step-top"><span class="spark">✦</span><span class="mono">Step_04</span></span><h3>Ship</h3><p>Deploy, test, iterate</p></li>
+                </ol>
             </section>
-            <section
-                id="contact"
-                class="font-mono p-4 sm:p-8 text-center flex gap-6 sm:gap-10 flex-col justify-center items-center max-w-5xl text-xl sm:text-2xl md:text-3xl mx-auto h-[50vh]"
-            >
-                <h2 class="text-base sm:text-xl md:text-2xl lg:text-3xl">
-                    YOU CAN FIND ME ON
-                </h2>
-                <ul
-                    class="flex flex-col sm:flex-row gap-4 sm:gap-6 lg:gap-10 font-display text-base lg:text-lg break-all sm:break-normal"
-                >
-                    <a
-                        target="_blank"
-                        href="https://linkedin.com/in/emily-yobal"
-                        class="hover:underline"
-                        >LinkedIn</a
-                    >
-                    <a
-                        href="mailto:its.emilynxx@gmail.com"
-                        class="hover:underline"
-                        >its.emilynxx@gmail.com</a
-                    >
-                    <a
-                        target="_blank"
-                        href="https://t.me/emilyyobal"
-                        class="hover:underline"
-                        >Telegram</a
-                    >
-                    <a
-                        target="_blank"
-                        href="https://instagram.com/emilynx_yob"
-                        class="hover:underline"
-                        >Instagram</a
-                    >
-                </ul>
+
+            <section class="contact" id="contact">
+                <canvas class="dither" data-dither="contact" aria-hidden="true"></canvas>
+                <div class="shade"></div>
+                <div class="contact-copy">
+                    <span class="mono label">03 · Contact</span>
+                    <h2>Let's work<br />together.</h2>
+                    <a class="email" href="mailto:its.emilynxx@gmail.com">its.emilynxx@gmail.com</a>
+                    <div class="ctas">
+                        <a class="btn solid" href="mailto:its.emilynxx@gmail.com">Email me →</a>
+                        <a class="btn line" target="_blank" rel="noopener" href="https://linkedin.com/in/emily-yobal">LinkedIn →</a>
+                        <a class="btn line" target="_blank" rel="noopener" href="https://instagram.com/emilynx_yob">Instagram →</a>
+                        <a class="btn line" target="_blank" rel="noopener" href="https://t.me/emilyyobal">Telegram →</a>
+                    </div>
+                </div>
+                <footer class="site-foot">
+                    <span class="logo">EMILY YOBAL</span>
+                    <span>Designed &amp; built by Emily Yobal · © 2026</span>
+                    <a href="#top">Back to top ↑</a>
+                </footer>
             </section>
         </main>
-        <!-- Three.js Canvas Background -->
     </body>
 </html>
