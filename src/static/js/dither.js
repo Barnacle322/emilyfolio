@@ -78,12 +78,12 @@ void main(){
 
 // [centreX, centreY (GL, y up), scale] for wide and narrow screens
 // how much the edges fade to black
-const VIGNETTE = { hero: 1, contact: 0 };
+const VIGNETTE = { hero: 1, contact: 0.85 };
 const SPEED = { hero: 1.6, contact: 1 }; // how fast the light moves
 
 const LAYOUTS = {
     hero: { wide: [0.5, 0.6, 0.34], narrow: [0.5, 0.75, 0.2] },
-    contact: { wide: [0.74, 0.5, 0.3], narrow: [0.6, 0.8, 0.14] },
+    contact: { wide: [0.72, 0.5, 0.19], narrow: [0.6, 0.78, 0.1] },
 };
 
 export function initDither(canvas, mode = "hero") {

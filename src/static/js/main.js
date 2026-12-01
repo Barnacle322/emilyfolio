@@ -100,10 +100,23 @@ createApp({
         anyOpen(isOpen) {
             // stop the page behind a case study from scrolling
             document.documentElement.style.overflow = isOpen ? "hidden" : "";
+            // give each open case study its own history step, so swiping back
+            // or pressing the browser's back button closes it
+            if (isOpen) {
+                history.pushState({ caseStudy: true }, "");
+            } else if (!this.closedByBack && history.state?.caseStudy) {
+                this.skipPop = true;
+                history.back();
+            }
+            this.closedByBack = false;
         },
     },
 
     methods: {
+        closeAll() {
+            ["albumcovers", "namaste", "bob", "clickbuddy", "necoloco", "advance", "nmlive", "webake", "twin", "threed", "corners", "story"]
+                .forEach((k) => (this[k] = false));
+        },
         openAlbumCovers() {
             this.albumcovers = true;
         },
@@ -286,6 +299,16 @@ createApp({
     },
 
     mounted() {
+        addEventListener("popstate", () => {
+            if (this.skipPop) {
+                this.skipPop = false;
+                return;
+            }
+            if (this.anyOpen) {
+                this.closedByBack = true;
+                this.closeAll();
+            }
+        });
         // Vue has replaced the body's DOM by now, so look up the live canvases here
         this.$nextTick(() => {
             this.dithers = Array.from(
