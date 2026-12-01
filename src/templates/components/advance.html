@@ -1,0 +1,110 @@
+{% macro render() %}
+<template id="advance">
+    <section class="cs" role="dialog" aria-modal="true" aria-labelledby="adv-title">
+        <div class="cs-in">
+            <header class="cs-bar">
+                <span class="cs-logo">Emily Yobal</span>
+                <button type="button" class="cs-back" ref="close" @click="$emit('close')">← All work</button>
+            </header>
+
+            <div class="cs-head">
+                <div class="cs-title">
+                    <p class="cs-label">Case study · 2026</p>
+                    <h1 id="adv-title">ADVANCE CORPORATION</h1>
+                    <p class="cs-sub">A new website for a post-construction cleaning company, made to feel warm and trustworthy instead of cold and corporate.</p>
+                </div>
+                <dl class="cs-facts">
+                    <div><dt>Type</dt><dd>Client work</dd></div>
+                    <div><dt>Role</dt><dd>Redesign, web design and build</dd></div>
+                    <div><dt>Tools</dt><dd>Figma, HTML, Tailwind, JavaScript</dd></div>
+                    <div><dt>Timeline</dt><dd>1 week</dd></div>
+                    <div><dt>Live</dt><dd><a href="https://advancecorporation.ca" target="_blank" rel="noopener">advancecorporation.ca ↗</a></dd></div>
+                </dl>
+            </div>
+
+            <figure class="cs-fig flat">
+                <img src="/static/img/advance/hero.jpg" alt="The new Advance Corporation website on a laptop and a phone" />
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">01 · The brief</p>
+                <div class="cs-text">
+                    <p class="lead">Advance Corporation does great work, but their old website didn’t show it.</p>
+                    <p>They clean up after renovations, construction, fires and floods, and turn a messy job site into a space people are proud to hand over. The old site was cluttered and hard to get around, and it looked like every other contractor site out there.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/advance/before-after.jpg" alt="The old Advance website next to the new one" loading="lazy" />
+                <figcaption>Fig. 01 · The old site and the new one</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">02 · How I worked</p>
+                <div class="cs-text">
+                    <p class="lead">I started with the old site and what other cleaning companies were doing.</p>
+                    <p>I went through what the old site had, what was missing and how it was organized. Then I looked at more than 10 competitors to see what they talk about and where they all start to look the same.</p>
+                </div>
+            </div>
+            <ol class="cs-row four cs-rules">
+                <li><span class="cs-label">01</span><h3>Audit</h3><p>The old site and more than 10 competitors.</p></li>
+                <li><span class="cs-label">02</span><h3>Direction</h3><p>Keeping the navy and yellow, and adding cream and soft shapes.</p></li>
+                <li><span class="cs-label">03</span><h3>Design</h3><p>The full homepage in Figma, with a new process section.</p></li>
+                <li><span class="cs-label">04</span><h3>Build</h3><p>Coded in HTML, Tailwind and JavaScript, then put live.</p></li>
+            </ol>
+
+            <div class="cs-sec">
+                <p class="cs-label">03 · The look</p>
+                <div class="cs-text">
+                    <p class="lead">I kept their navy and yellow, and softened everything around them.</p>
+                    <p>Construction sites online usually feel cold, with white pages, hard edges and stiff words. Advance is a small business people trust, so I used a cream background and rounded corners to make it feel more like a neighbour than a contractor.</p>
+                </div>
+            </div>
+            <div class="cs-row four cs-swatches">
+                <div style="background: #16273f"><span>#16273F</span></div>
+                <div style="background: #e8b43d; color: #16273f"><span>#E8B43D</span></div>
+                <div style="background: #f7f4ef; color: #16273f"><span>#F7F4EF</span></div>
+                <div style="background: #6e6a62"><span>#6E6A62</span></div>
+            </div>
+            <figure class="cs-fig flat cs-more">
+                <img src="/static/img/advance/screens.jpg" alt="The portfolio and the process section on tablets" loading="lazy" />
+                <figcaption>Fig. 02 · The portfolio and the new process section</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">04 · Design decisions</p>
+                <div class="cs-text"><p class="lead">Each choice answers something the client or their customers needed.</p></div>
+            </div>
+            <ol class="cs-row two cs-rules">
+                <li><span class="cs-label">Colour</span><h3>Cream, not white</h3><p>White felt cold and clinical. Cream keeps the brand colours and makes them feel warmer.</p></li>
+                <li><span class="cs-label">Shape</span><h3>Rounded, not sharp</h3><p>Most cleaning companies use hard boxes. Soft corners make the site feel more welcoming.</p></li>
+                <li><span class="cs-label">New section</span><h3>From walkthrough to handover</h3><p>The old site never said what happens after you get in touch, so four simple steps now show it.</p></li>
+                <li><span class="cs-label">Portfolio</span><h3>Filter by service</h3><p>Visitors can pick deep cleaning, rough cleaning or restoration and only see the jobs they care about.</p></li>
+            </ol>
+
+            <div class="cs-sec">
+                <p class="cs-label">05 · Beyond the screen</p>
+                <div class="cs-text"><p class="lead">I also tried the new look on a billboard and business cards.</p></div>
+            </div>
+            <div class="cs-row two cs-even">
+                <figure class="cs-fig flat">
+                    <img src="/static/img/advance/billboard.jpg" alt="An Advance billboard" loading="lazy" />
+                    <figcaption>Fig. 03 · Billboard</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/advance/cards.jpg" alt="Advance business cards" loading="lazy" />
+                    <figcaption>Fig. 04 · Business cards</figcaption>
+                </figure>
+            </div>
+
+            <button type="button" class="cs-next" @click="$emit('next')">
+                <span><span class="cs-label">Next project</span><b>Bob the Blob →</b></span>
+                <img src="/static/img/work/bob.jpg?v=2" alt="" loading="lazy" />
+            </button>
+            <footer class="cs-foot">
+                <span>© 2026 Emily Yobal</span>
+                <button type="button" @click="toTop">Back to top ↑</button>
+            </footer>
+        </div>
+    </section>
+</template>
+{% endmacro %}

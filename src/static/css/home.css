@@ -193,6 +193,12 @@ body.home { margin: 0; background: var(--ink); color: var(--cream); font-family:
 .cs-logo-panel img { width: 43%; }
 .cs-swatches div { display: flex; align-items: flex-end; aspect-ratio: 456/200; padding: 20px; border-radius: 4px; color: var(--cream); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; }
 .cs-swatches div:first-child { box-shadow: inset 0 0 0 1px var(--ink-soft); }
+.cs-row.five { grid-template-columns: repeat(5, 1fr); }
+.cs-even img { aspect-ratio: 7/5; object-fit: cover; }
+.cs-row.two.cs-rules { column-gap: 12px; }
+.cs .cs-gap { margin-top: 96px; }
+.cs-facts dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--grey); }
+.cs-facts dd a:hover { text-decoration-color: var(--cream); }
 
 @media (max-width: 960px) {
     .cs-head { flex-direction: column; align-items: stretch; padding: 64px 0 48px; }
@@ -200,7 +206,11 @@ body.home { margin: 0; background: var(--ink); color: var(--cream); font-family:
     .cs-sec { grid-template-columns: 1fr; gap: 16px; padding: 96px 0 40px; }
     .cs-text { grid-column: auto; font-size: 19px; }
     .cs-row.three, .cs-row.two, .cs-row.cs-pair { grid-template-columns: 1fr; }
-    .cs-swatches.cs-row.three { grid-template-columns: repeat(3, 1fr); }
+    .cs-swatches.cs-row.three, .cs-swatches.cs-row.four { grid-template-columns: repeat(3, 1fr); }
+    .cs-swatches.cs-row.four { grid-template-columns: repeat(2, 1fr); }
+    .cs-swatches.cs-row.five { grid-template-columns: repeat(3, 1fr); }
+    .cs-row.four.cs-rules { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+    .cs .cs-gap { margin-top: 48px; }
     .cs-swatches div { aspect-ratio: 1; padding: 12px; font-size: 10px; }
     .cs-hero.photo { aspect-ratio: 4/5; }
     .cs-hero-cover { width: 70% !important; }
@@ -216,7 +226,7 @@ body.home { margin: 0; background: var(--ink); color: var(--cream); font-family:
 }
 @media (max-width: 520px) {
     .cs-in { padding: 0 16px; }
-    .cs-title h1 { font-size: clamp(32px, 11.5vw, 48px); }
+    .cs-title h1 { font-size: clamp(28px, 9.6vw, 48px); }
     .cs-bar { padding: 20px 0; }
     .cs-box { padding: 24px; }
     .cs-rules li { padding: 22px 0 28px; }

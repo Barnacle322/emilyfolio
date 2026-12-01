@@ -1,0 +1,117 @@
+{% macro render() %}
+<template id="webake">
+    <section class="cs" role="dialog" aria-modal="true" aria-labelledby="wb-title">
+        <div class="cs-in">
+            <header class="cs-bar">
+                <span class="cs-logo">Emily Yobal</span>
+                <button type="button" class="cs-back" ref="close" @click="$emit('close')">← All work</button>
+            </header>
+
+            <div class="cs-head">
+                <div class="cs-title">
+                    <p class="cs-label">Case study · Design concept</p>
+                    <h1 id="wb-title">WEBAKE</h1>
+                    <p class="cs-sub">A website concept for We Bake, a small dessert café in Burnaby with a lovely hand-drawn brand and no website. I made it on my own, so it isn’t the café’s real site.</p>
+                </div>
+                <dl class="cs-facts">
+                    <div><dt>Type</dt><dd>Web design concept</dd></div>
+                    <div><dt>Role</dt><dd>Web design and build</dd></div>
+                    <div><dt>Tools</dt><dd>Figma, HTML, CSS, JavaScript</dd></div>
+                    <div><dt>Timeline</dt><dd>1 week</dd></div>
+                    <div><dt>Preview</dt><dd><a href="https://webake.emilyyobal.com" target="_blank" rel="noopener">webake.emilyyobal.com ↗</a></dd></div>
+                </dl>
+            </div>
+
+            <figure class="cs-fig flat">
+                <img src="/static/img/webake/hero.jpg" alt="The We Bake website on two phones" />
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">01 · The idea</p>
+                <div class="cs-text">
+                    <p class="lead">We Bake had a lovely brand, but it only lived on Instagram.</p>
+                    <p>It’s a small dessert café in Burnaby with a hand-drawn bear, warm colours and lots of personality. Customers had nowhere to land except Instagram, so I designed a website for them as a personal project, just because I loved the brand. I haven’t shown it to the café yet.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/webake/screens.jpg" alt="Every page of the We Bake site on mobile" loading="lazy" />
+                <figcaption>Fig. 01 · Every page on mobile</figcaption>
+            </figure>
+
+            <div class="cs-sec">
+                <p class="cs-label">02 · The build</p>
+                <div class="cs-text">
+                    <p class="lead">I wanted it to feel like walking into the café on a rainy afternoon.</p>
+                    <p>Everything is soft and rounded, in warm creams and rust, with a hand-drawn feel that matches their branding. I designed it in Figma and built it mobile first, because most people look up a café on their phone.</p>
+                </div>
+            </div>
+            <ol class="cs-row four cs-rules">
+                <li><span class="cs-label">01</span><h3>Home</h3><p>A warm hero and a short intro to who We Bake is.</p></li>
+                <li><span class="cs-label">02</span><h3>Menu</h3><p>Coffee, tea, food and sweets in tabs, with clear prices and sizes.</p></li>
+                <li><span class="cs-label">03</span><h3>Visit</h3><p>Location and hours, so a scroll turns into a visit.</p></li>
+                <li><span class="cs-label">04</span><h3>Mobile first</h3><p>Made for a phone in one hand.</p></li>
+            </ol>
+            <div class="cs-row two cs-gap">
+                <figure class="cs-fig flat">
+                    <img src="/static/img/webake/home.jpg" alt="The home page on a phone, resting on a rust sofa" loading="lazy" />
+                    <figcaption>Fig. 02 · Home page</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/webake/about.jpg" alt="The about section on a phone, resting on a brown sofa" loading="lazy" />
+                    <figcaption>Fig. 03 · About</figcaption>
+                </figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">03 · The look</p>
+                <div class="cs-text">
+                    <p class="lead">I kept the café’s own warmth and gave it a home online.</p>
+                    <p>The palette, the type and the rounded corners all come from what makes We Bake feel like We Bake. The brand already had the charm, so my job was to keep it.</p>
+                </div>
+            </div>
+            <div class="cs-row five cs-swatches">
+                <div style="background: #ffffff; color: #311f18"><span>#FFFFFF</span></div>
+                <div style="background: #ebe9dd; color: #311f18"><span>#EBE9DD</span></div>
+                <div style="background: #c79a5d; color: #311f18"><span>#C79A5D</span></div>
+                <div style="background: #ca321c"><span>#CA321C</span></div>
+                <div style="background: #311f18"><span>#311F18</span></div>
+            </div>
+            <div class="cs-row three cs-square cs-more">
+                <figure class="cs-fig flat">
+                    <img src="/static/img/webake/menu.jpg" alt="The menu on a phone" loading="lazy" />
+                    <figcaption>Fig. 04 · Menu</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/webake/latte.jpg" alt="A We Bake iced latte" loading="lazy" />
+                    <figcaption>Fig. 05 · Their iced latte</figcaption>
+                </figure>
+                <figure class="cs-fig flat">
+                    <img src="/static/img/webake/tablet.jpg" alt="The full site on a tablet" loading="lazy" />
+                    <figcaption>Fig. 06 · Menu on a tablet</figcaption>
+                </figure>
+            </div>
+
+            <div class="cs-sec">
+                <p class="cs-label">04 · Where it’s at</p>
+                <div class="cs-text">
+                    <p class="lead">For now it’s a concept, and the café hasn’t seen it yet.</p>
+                    <p>The site works and is online as a preview, so it’s ready if they ever want it. I made it for fun, but it’s the kind of work I want to do more of: giving small cafés and shops a website that feels as cozy as their space.</p>
+                </div>
+            </div>
+            <figure class="cs-fig flat">
+                <img src="/static/img/webake/phones.jpg" alt="The home page and menu on two phones" loading="lazy" />
+                <figcaption>Fig. 07 · Home and menu</figcaption>
+            </figure>
+
+            <button type="button" class="cs-next" @click="$emit('next')">
+                <span><span class="cs-label">Next project</span><b>Necoloco →</b></span>
+                <img src="/static/img/work/necoloco.jpg?v=2" alt="" loading="lazy" />
+            </button>
+            <footer class="cs-foot">
+                <span>© 2026 Emily Yobal</span>
+                <button type="button" @click="toTop">Back to top ↑</button>
+            </footer>
+        </div>
+    </section>
+</template>
+{% endmacro %}

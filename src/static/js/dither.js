@@ -4,7 +4,7 @@
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
 const FRAG = `
 precision highp float;
-uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uCell; uniform float uIntro; uniform vec2 uCentre; uniform float uScale;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uCell; uniform float uIntro; uniform vec2 uCentre; uniform float uScale; uniform float uVig;
 const vec3 INK = vec3(14.,14.,14.)/255.;
 const vec3 CREAM = vec3(241.,236.,226.)/255.;
 
@@ -61,6 +61,14 @@ void main(){
   float grain = (hash(cell + gt) - 0.5) * 0.09 * fall;
   f += star + grain;
 
+  // keep the screen edges and corners black (hero only)
+  vec2 sc = frag / uRes - uCentre;
+  if (aspect < 1.0) sc *= vec2(0.8, 0.8 / aspect); // narrow screens: measure in screen widths
+  float vig = smoothstep(0.54, 0.2, length(sc * vec2(1.0, 1.15)));
+  // fade the top to black bit by bit so the nav stays easy to read
+  float top = smoothstep(0.97, 0.76, frag.y / uRes.y);
+  f *= mix(1.0, vig * top, uVig);
+
   // intro: dots gather from the outside in
   f *= smoothstep(uIntro*2.6, uIntro*2.6 - 0.6, r);
 
@@ -69,6 +77,8 @@ void main(){
 }`;
 
 // [centreX, centreY (GL, y up), scale] for wide and narrow screens
+// how much the edges fade to black
+const VIGNETTE = { hero: 1, contact: 0 };
 const SPEED = { hero: 1.6, contact: 1 }; // how fast the light moves
 
 const LAYOUTS = {
@@ -104,7 +114,7 @@ export function initDither(canvas, mode = "hero") {
     const U = (n) => gl.getUniformLocation(prog, n);
     const u = {
         res: U("uRes"), time: U("uTime"), mouse: U("uMouse"), cell: U("uCell"),
-        intro: U("uIntro"), centre: U("uCentre"), scale: U("uScale"),
+        intro: U("uIntro"), centre: U("uCentre"), scale: U("uScale"), vig: U("uVig"),
     };
 
     const cellSize = 2; // "fine" dots
@@ -138,6 +148,7 @@ export function initDither(canvas, mode = "hero") {
         gl.uniform1f(u.cell, cellSize * Math.min(devicePixelRatio, 2));
         gl.uniform2f(u.centre, lp[0], lp[1]);
         gl.uniform1f(u.scale, lp[2]);
+        gl.uniform1f(u.vig, VIGNETTE[mode] || 0);
         gl.uniform1f(u.intro, reduceMotion ? 1 : Math.min(t / 1.8, 1));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
