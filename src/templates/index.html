@@ -111,7 +111,7 @@
             <namaste @close="namaste = false" @next="namaste = false; advance = true" v-if="namaste"></namaste>
         </transition>
         <transition name="slide">
-            <clickbuddy @close="clickbuddy = false" @next="clickbuddy = false; albumcovers = true" v-if="clickbuddy"></clickbuddy>
+            <clickbuddy @close="clickbuddy = false" @next="clickbuddy = false; namaste = true" v-if="clickbuddy"></clickbuddy>
         </transition>
         <transition name="slide">
             <bob @close="bob = false" @next="bob = false; webake = true" v-if="bob"></bob>
@@ -126,7 +126,7 @@
             <advance @close="advance = false" @next="advance = false; nmlive = true" v-if="advance"></advance>
         </transition>
         <transition name="slide">
-            <nm-live @close="nmlive = false" @next="nmlive = false; bob = true" v-if="nmlive"></nm-live>
+            <nm-live @close="nmlive = false" @next="nmlive = false; webake = true" v-if="nmlive"></nm-live>
         </transition>
         <transition name="slide">
             <webake @close="webake = false" @next="webake = false; necoloco = true" v-if="webake"></webake>
@@ -167,10 +167,12 @@
                         <span class="card-media"><img src="/static/img/work/clickbuddy.jpg?v=2" alt="Clickbuddy" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">Clickbuddy</span><span class="tag">Product · Brand</span></span>
                     </button>
+                    {# hidden for now, not sure the work can be shown yet
                     <button type="button" class="card" @click="openAlbumCovers">
                         <span class="card-media"><img src="/static/img/work/albumcovers.jpg?v=2" alt="ID Album Covers" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">ID Album Covers</span><span class="tag">Illustration</span></span>
                     </button>
+                    #}
                     <button type="button" class="card" @click="openNamaste">
                         <span class="card-media"><img src="/static/img/work/namaste.jpg" alt="Namaste Nonsense" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">Namaste Nonsense</span><span class="tag">Illustration</span></span>
@@ -183,10 +185,12 @@
                         <span class="card-media"><img src="/static/img/work/nmlive.jpg?v=2" alt="NM Live" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">NM Live</span><span class="tag">Product · Web app</span></span>
                     </button>
+                    {# hidden for now, not sure the work can be shown yet
                     <button type="button" class="card" @click="openBob">
                         <span class="card-media"><img src="/static/img/work/bob.jpg?v=2" alt="Bob the Blob" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">Bob the Blob</span><span class="tag">Motion</span></span>
                     </button>
+                    #}
                     <button type="button" class="card" @click="openWebake">
                         <span class="card-media"><img src="/static/img/work/webake.jpg" alt="Webake" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">Webake</span><span class="tag">Concept</span></span>
