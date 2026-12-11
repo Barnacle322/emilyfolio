@@ -126,7 +126,7 @@
             <advance @close="advance = false" @next="advance = false; nmlive = true" v-if="advance"></advance>
         </transition>
         <transition name="slide">
-            <nm-live @close="nmlive = false" @next="nmlive = false; webake = true" v-if="nmlive"></nm-live>
+            <nm-live @close="nmlive = false" @next="nmlive = false; bob = true" v-if="nmlive"></nm-live>
         </transition>
         <transition name="slide">
             <webake @close="webake = false" @next="webake = false; necoloco = true" v-if="webake"></webake>
@@ -185,12 +185,10 @@
                         <span class="card-media"><img src="/static/img/work/nmlive.jpg?v=2" alt="NM Live" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">NM Live</span><span class="tag">Product · Web app</span></span>
                     </button>
-                    {# hidden for now, not sure the work can be shown yet
                     <button type="button" class="card" @click="openBob">
                         <span class="card-media"><img src="/static/img/work/bob.jpg?v=2" alt="Bob the Blob" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">Bob the Blob</span><span class="tag">Motion</span></span>
                     </button>
-                    #}
                     <button type="button" class="card" @click="openWebake">
                         <span class="card-media"><img src="/static/img/work/webake.jpg" alt="Webake" loading="lazy" decoding="async" /><canvas class="card-dither" aria-hidden="true"></canvas></span>
                         <span class="card-cap"><span class="card-title">Webake</span><span class="tag">Concept</span></span>
